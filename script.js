@@ -1,0 +1,9 @@
+const menuBtn=document.querySelector(".menu-btn"),nav=document.querySelector(".nav-links");menuBtn?.addEventListener("click",()=>nav.classList.toggle("open"));document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+
+const progress=document.querySelector(".progress");window.addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;progress.style.width=(h?scrollY/h*100:0)+"%";});
+
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+const dot=document.querySelector(".cursor-dot"),ring=document.querySelector(".cursor-ring");window.addEventListener("mousemove",e=>{if(dot){dot.style.left=e.clientX+"px";dot.style.top=e.clientY+"px";ring.style.left=e.clientX+"px";ring.style.top=e.clientY+"px"}});document.querySelectorAll("a,button,.service-card,.project").forEach(el=>el.addEventListener("mouseenter",()=>ring?.style.setProperty("transform","scale(1.65)")));document.querySelectorAll("a,button,.service-card,.project").forEach(el=>el.addEventListener("mouseleave",()=>ring?.style.setProperty("transform","scale(1)")));
+
+const form=document.getElementById("contactForm"),status=document.getElementById("formStatus");form?.addEventListener("submit",async e=>{e.preventDefault();status.textContent="Sending your enquiry...";try{const res=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))});const data=await res.json();if(!res.ok)throw new Error(data.message||"Could not send");status.textContent="Thanks! Your enquiry has been received.";form.reset()}catch(err){status.textContent="Could not reach the server. Please use WhatsApp or email instead.";}});

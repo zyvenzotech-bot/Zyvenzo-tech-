@@ -1,0 +1,4 @@
+const express=require("express");const path=require("path");const fs=require("fs");const app=express();const PORT=process.env.PORT||3000;
+app.use(express.json());app.use(express.static(path.join(__dirname,"public")));
+app.post("/api/contact",(req,res)=>{const {name,email,phone,service,message}=req.body||{};if(!name||!email||!message)return res.status(400).json({message:"Name, email and message are required."});const row={name,email,phone:phone||"",service:service||"",message,createdAt:new Date().toISOString()};fs.appendFileSync(path.join(__dirname,"enquiries.jsonl"),JSON.stringify(row)+"\n");res.json({ok:true});});
+app.listen(PORT,()=>console.log(`Zyvenzo Tech running on http://localhost:${PORT}`));
